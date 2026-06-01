@@ -1,0 +1,20 @@
+1. Sự khác biệt giữa CSRF trong Web truyền thống và REST API
+
+Web truyền thống (Session-Based):
+
+Người dùng đăng nhập và server lưu thông tin phiên (Session).
+Trình duyệt tự động gửi Cookie Session trong mỗi request.
+Kẻ tấn công có thể lợi dụng việc trình duyệt tự động gửi cookie để thực hiện các request giả mạo.
+Vì vậy CSRF Token được sử dụng để xác minh request thực sự đến từ trang web hợp lệ.
+
+REST API (Stateless/Token-Based):
+
+Server không lưu Session.
+Client thường gửi JWT hoặc Access Token trong Header Authorization.
+Trình duyệt không tự động thêm token vào request như cookie.
+Do đó nguy cơ CSRF thấp hơn nhiều vì kẻ tấn công không thể tự động gửi token của người dùng.
+2. Tại sao không nên vô hiệu hóa CSRF một cách mù quáng?
+
+Nếu ứng dụng web truyền thống sử dụng Session và Cookie mà tắt CSRF hoàn toàn, kẻ tấn công có thể tạo một trang web độc hại khiến trình duyệt của người dùng gửi các request ngoài ý muốn (chuyển tiền, đổi mật khẩu, xóa dữ liệu, ...). Do cookie phiên vẫn được gửi tự động nên server sẽ hiểu đây là request hợp lệ.
+
+Vì vậy chỉ nên tắt CSRF khi ứng dụng sử dụng cơ chế xác thực stateless bằng token hoặc khi đã có giải pháp bảo vệ phù hợp khác.
